@@ -15,6 +15,9 @@
   },
   "author": "Erick Christian <erickchristian48@gmail.com>",
   "type": "module",
+  "engines": {
+    "bun": ">=1.2.0"
+  },
   "bin": {
     "copilot-api": "./dist/main.js"
   },

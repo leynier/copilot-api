@@ -47,6 +47,20 @@ export async function runServer(options: RunServerOptions): Promise<void> {
   state.rateLimitWait = options.rateLimitWait
   state.showToken = options.showToken
 
+  const apiKeysEnv = process.env.API_KEYS
+  if (!apiKeysEnv || apiKeysEnv.trim() === "") {
+    consola.error("API_KEYS environment variable is required but not set")
+    consola.error(
+      "Please set API_KEYS with comma-separated keys: API_KEYS=key1,key2,key3",
+    )
+    process.exit(1)
+  }
+  state.apiKeys = apiKeysEnv
+    .split(",")
+    .map((key) => key.trim())
+    .filter(Boolean)
+  consola.info(`Loaded ${state.apiKeys.length} API key(s) for authentication`)
+
   await ensurePaths()
   await cacheVSCodeVersion()
 
@@ -129,7 +143,7 @@ export const start = defineCommand({
     port: {
       alias: "p",
       type: "string",
-      default: "4141",
+      default: process.env.PORT ?? "4141",
       description: "Port to listen on",
     },
     verbose: {

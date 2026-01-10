@@ -1,13 +1,12 @@
 import { Hono } from "hono"
 
-import { state } from "~/lib/state"
-
 export const tokenRoute = new Hono()
 
 tokenRoute.get("/", (c) => {
   try {
+    const user = c.get("user")
     return c.json({
-      token: state.copilotToken,
+      token: user.copilotToken,
     })
   } catch (error) {
     console.error("Error fetching token:", error)

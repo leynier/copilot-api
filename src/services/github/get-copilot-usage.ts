@@ -1,16 +1,16 @@
-import { GITHUB_API_BASE_URL, githubHeaders } from "~/lib/api-config"
+import { GITHUB_API_BASE_URL, githubHeadersWithToken } from "~/lib/api-config"
 import { HTTPError } from "~/lib/error"
 import { state } from "~/lib/state"
 
-export const getCopilotUsage = async (): Promise<CopilotUsageResponse> => {
+export const getCopilotUsage = async (
+  githubToken: string,
+): Promise<CopilotUsageResponse> => {
   const response = await fetch(`${GITHUB_API_BASE_URL}/copilot_internal/user`, {
-    headers: githubHeaders(state),
+    headers: githubHeadersWithToken(githubToken, state.vsCodeVersion),
   })
-
   if (!response.ok) {
     throw new HTTPError("Failed to get Copilot usage", response)
   }
-
   return (await response.json()) as CopilotUsageResponse
 }
 

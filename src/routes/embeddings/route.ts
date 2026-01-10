@@ -10,8 +10,9 @@ export const embeddingRoutes = new Hono()
 
 embeddingRoutes.post("/", async (c) => {
   try {
+    const user = c.get("user")
     const paylod = await c.req.json<EmbeddingRequest>()
-    const response = await createEmbeddings(paylod)
+    const response = await createEmbeddings(paylod, user.copilotToken)
 
     return c.json(response)
   } catch (error) {

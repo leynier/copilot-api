@@ -17,12 +17,17 @@ export const copilotBaseUrl = (state: State) =>
   state.accountType === "individual" ?
     "https://api.githubcopilot.com"
   : `https://api.${state.accountType}.githubcopilot.com`
-export const copilotHeaders = (state: State, vision: boolean = false) => {
+
+export const copilotHeadersWithToken = (
+  copilotToken: string,
+  vsCodeVersion: string | undefined,
+  vision: boolean = false,
+) => {
   const headers: Record<string, string> = {
-    Authorization: `Bearer ${state.copilotToken}`,
+    Authorization: `Bearer ${copilotToken}`,
     "content-type": standardHeaders()["content-type"],
     "copilot-integration-id": "vscode-chat",
-    "editor-version": `vscode/${state.vsCodeVersion}`,
+    "editor-version": `vscode/${vsCodeVersion ?? "1.100.0"}`,
     "editor-plugin-version": EDITOR_PLUGIN_VERSION,
     "user-agent": USER_AGENT,
     "openai-intent": "conversation-panel",
@@ -30,23 +35,24 @@ export const copilotHeaders = (state: State, vision: boolean = false) => {
     "x-request-id": randomUUID(),
     "x-vscode-user-agent-library-version": "electron-fetch",
   }
-
   if (vision) headers["copilot-vision-request"] = "true"
-
   return headers
 }
 
-export const GITHUB_API_BASE_URL = "https://api.github.com"
-export const githubHeaders = (state: State) => ({
+export const githubHeadersWithToken = (
+  githubToken: string,
+  vsCodeVersion: string | undefined,
+) => ({
   ...standardHeaders(),
-  authorization: `token ${state.githubToken}`,
-  "editor-version": `vscode/${state.vsCodeVersion}`,
+  authorization: `token ${githubToken}`,
+  "editor-version": `vscode/${vsCodeVersion ?? "1.100.0"}`,
   "editor-plugin-version": EDITOR_PLUGIN_VERSION,
   "user-agent": USER_AGENT,
   "x-github-api-version": API_VERSION,
   "x-vscode-user-agent-library-version": "electron-fetch",
 })
 
+export const GITHUB_API_BASE_URL = "https://api.github.com"
 export const GITHUB_BASE_URL = "https://github.com"
 export const GITHUB_CLIENT_ID = "Iv1.b507a08c87ecfe98"
 export const GITHUB_APP_SCOPES = ["read:user"].join(" ")

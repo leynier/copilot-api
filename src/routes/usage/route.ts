@@ -6,7 +6,8 @@ export const usageRoute = new Hono()
 
 usageRoute.get("/", async (c) => {
   try {
-    const usage = await getCopilotUsage()
+    const user = c.get("user")
+    const usage = await getCopilotUsage(user.githubToken)
     return c.json(usage)
   } catch (error) {
     console.error("Error fetching Copilot usage:", error)

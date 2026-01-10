@@ -1,10 +1,10 @@
-import { copilotBaseUrl, copilotHeaders } from "~/lib/api-config"
+import { copilotBaseUrl, copilotHeadersWithToken } from "~/lib/api-config"
 import { HTTPError } from "~/lib/error"
 import { state } from "~/lib/state"
 
-export const getModels = async () => {
+export const getModels = async (copilotToken: string) => {
   const response = await fetch(`${copilotBaseUrl(state)}/models`, {
-    headers: copilotHeaders(state),
+    headers: copilotHeadersWithToken(copilotToken, state.vsCodeVersion),
   })
 
   if (!response.ok) throw new HTTPError("Failed to get models", response)

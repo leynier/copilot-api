@@ -15,9 +15,6 @@
   },
   "author": "Erick Christian <erickchristian48@gmail.com>",
   "type": "module",
-  "engines": {
-    "bun": ">=1.2.0"
-  },
   "bin": {
     "copilot-api": "./dist/main.js"
   },
@@ -43,6 +40,7 @@
     "*": "bun run lint --fix"
   },
   "dependencies": {
+    "@libsql/client": "^0.17.0",
     "citty": "^0.1.6",
     "clipboardy": "^5.0.0",
     "consola": "^3.4.2",
@@ -67,5 +65,8 @@
     "simple-git-hooks": "^2.13.1",
     "tsdown": "^0.15.6",
     "typescript": "^5.9.3"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
   }
 }

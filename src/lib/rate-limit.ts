@@ -5,20 +5,23 @@ import type { State } from "./state"
 import { HTTPError } from "./error"
 import { sleep } from "./utils"
 
-export async function checkRateLimit(state: State) {
+const lastRequestByUser = new Map<number, number>()
+
+export async function checkRateLimit(state: State, userId: number) {
   if (state.rateLimitSeconds === undefined) return
 
   const now = Date.now()
+  const lastRequestTimestamp = lastRequestByUser.get(userId)
 
-  if (!state.lastRequestTimestamp) {
-    state.lastRequestTimestamp = now
+  if (!lastRequestTimestamp) {
+    lastRequestByUser.set(userId, now)
     return
   }
 
-  const elapsedSeconds = (now - state.lastRequestTimestamp) / 1000
+  const elapsedSeconds = (now - lastRequestTimestamp) / 1000
 
   if (elapsedSeconds > state.rateLimitSeconds) {
-    state.lastRequestTimestamp = now
+    lastRequestByUser.set(userId, now)
     return
   }
 
@@ -39,8 +42,7 @@ export async function checkRateLimit(state: State) {
     `Rate limit reached. Waiting ${waitTimeSeconds} seconds before proceeding...`,
   )
   await sleep(waitTimeMs)
-  // eslint-disable-next-line require-atomic-updates
-  state.lastRequestTimestamp = now
+  lastRequestByUser.set(userId, now)
   consola.info("Rate limit wait completed, proceeding with request")
   return
 }

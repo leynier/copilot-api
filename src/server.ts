@@ -3,6 +3,7 @@ import { cors } from "hono/cors"
 import { logger } from "hono/logger"
 
 import { checkApiKey } from "./lib/api-key-auth"
+import { authRoutes } from "./routes/auth/route"
 import { completionRoutes } from "./routes/chat-completions/route"
 import { embeddingRoutes } from "./routes/embeddings/route"
 import { messageRoutes } from "./routes/messages/route"
@@ -17,6 +18,8 @@ server.use(cors())
 server.use(checkApiKey)
 
 server.get("/", (c) => c.text("Server running"))
+
+server.route("/auth", authRoutes)
 
 server.route("/chat/completions", completionRoutes)
 server.route("/models", modelRoutes)

@@ -3,6 +3,14 @@ node_modules/
 
 # local env
 *.local
+.env
+.env.local
+.env.*.local
+
+# local database
+local.db
+local.db-shm
+local.db-wal
 
 # aider
 .aider*

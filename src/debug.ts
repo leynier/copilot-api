@@ -17,9 +17,7 @@ interface DebugInfo {
   }
   paths: {
     APP_DIR: string
-    GITHUB_TOKEN_PATH: string
   }
-  tokenExists: boolean
 }
 
 interface RunDebugOptions {
@@ -51,32 +49,14 @@ function getRuntimeInfo() {
   }
 }
 
-async function checkTokenExists(): Promise<boolean> {
-  try {
-    const stats = await fs.stat(PATHS.GITHUB_TOKEN_PATH)
-    if (!stats.isFile()) return false
-
-    const content = await fs.readFile(PATHS.GITHUB_TOKEN_PATH, "utf8")
-    return content.trim().length > 0
-  } catch {
-    return false
-  }
-}
-
 async function getDebugInfo(): Promise<DebugInfo> {
-  const [version, tokenExists] = await Promise.all([
-    getPackageVersion(),
-    checkTokenExists(),
-  ])
-
+  const version = await getPackageVersion()
   return {
     version,
     runtime: getRuntimeInfo(),
     paths: {
       APP_DIR: PATHS.APP_DIR,
-      GITHUB_TOKEN_PATH: PATHS.GITHUB_TOKEN_PATH,
     },
-    tokenExists,
   }
 }
 
@@ -87,10 +67,7 @@ Version: ${info.version}
 Runtime: ${info.runtime.name} ${info.runtime.version} (${info.runtime.platform} ${info.runtime.arch})
 
 Paths:
-- APP_DIR: ${info.paths.APP_DIR}
-- GITHUB_TOKEN_PATH: ${info.paths.GITHUB_TOKEN_PATH}
-
-Token exists: ${info.tokenExists ? "Yes" : "No"}`)
+- APP_DIR: ${info.paths.APP_DIR}`)
 }
 
 function printDebugInfoJson(info: DebugInfo): void {
